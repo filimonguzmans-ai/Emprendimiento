@@ -2,116 +2,170 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>En mantenimiento - Felices Comienzos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123963">
+    <meta name="description" content="Felices Comienzos está renovando su catálogo de detalles personalizados. Contáctanos por WhatsApp.">
+    <title>Felices Comienzos | Actualizando nuestro catálogo</title>
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+        :root {
+            color-scheme: light;
+            --azul: #123963;
+            --turquesa: #007d80;
+            --lila: #9277ba;
+            --fondo: #f0effb;
+            --texto: #45546b;
         }
-
+        * { box-sizing: border-box; }
         body {
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            background: #fdf8f5;
-            color: #3a2e2b;
+            margin: 0;
             min-height: 100vh;
+            min-height: 100svh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 24px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--fondo);
+            color: var(--azul);
+        }
+        header {
+            width: 100%;
             text-align: center;
+            overflow: hidden;
         }
-
-        .tarjeta-mantenimiento {
-            background: #ffffff;
-            border: 1px solid #efe3dc;
-            border-radius: 20px;
-            max-width: 540px;
-            width: 100%;
-            padding: 36px 28px;
-            box-shadow: 0 12px 32px rgba(58, 46, 43, 0.08);
-        }
-
-        .logo-portada {
-            max-width: 240px;
-            width: 100%;
-            height: auto;
-            border-radius: 12px;
-            margin: 0 auto 24px;
+        .logo {
             display: block;
+            width: 100%;
+            max-width: 1200px;
+            height: auto;
+            margin: 0 auto;
         }
-
-        .badge {
-            display: inline-block;
-            background: #fff1e6;
-            color: #9c4a1a;
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 6px 14px;
-            border-radius: 999px;
-            margin-bottom: 16px;
+        main {
+            flex: 1;
+            width: 100%;
+            display: grid;
+            place-items: center;
+            padding: 30px 20px;
         }
-
-        h1 {
-            font-size: 1.65rem;
-            line-height: 1.25;
-            margin-bottom: 14px;
-            color: #2b211e;
+        .aviso {
+            width: 100%;
+            max-width: 740px;
+            text-align: center;
+            background: #fff;
+            border: 1px solid #e2ddef;
+            border-radius: 24px;
+            overflow: hidden;
+            padding: clamp(24px, 5vw, 54px);
+            box-shadow: 0 18px 55px #1239630d;
         }
-
-        p {
-            font-size: 1rem;
-            line-height: 1.6;
-            color: #5e4f4a;
-            margin-bottom: 24px;
-        }
-
-        .btn-whatsapp {
+        .estado {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            background: #25d366;
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: 600;
-            padding: 12px 22px;
+            gap: 9px;
+            color: var(--turquesa);
+            font-size: .82rem;
+            font-weight: 700;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            background: #e6f6f4;
+            border-radius: 100px;
+            padding: 9px 15px;
+            margin: 0 0 20px;
+        }
+        .punto {
+            width: 9px;
+            height: 9px;
+            background: #079c9d;
+            border-radius: 50%;
+            animation: pulso 2.4s infinite;
+        }
+        @keyframes pulso {
+            0%, 100% { box-shadow: 0 0 0 0 #079c9d00; }
+            45% { box-shadow: 0 0 0 6px #079c9d28; }
+        }
+        h1 {
+            margin: 0 auto 18px;
+            max-width: 580px;
+            font-size: clamp(1.8rem, 4.7vw, 3.1rem);
+            line-height: 1.13;
+            letter-spacing: -.035em;
+            text-wrap: balance;
+        }
+        .descripcion {
+            color: var(--texto);
+            font-size: clamp(1rem, 2vw, 1.12rem);
+            line-height: 1.65;
+            max-width: 560px;
+            margin: 0 auto 12px;
+        }
+        .gracias {
+            font-weight: 650;
+            margin: 19px 0 28px;
+            font-size: 1.03rem;
+        }
+        .contacto {
+            padding-top: 25px;
+            border-top: 1px solid #e9e4f2;
+        }
+        .contacto p {
+            color: var(--texto);
+            margin: 0 0 16px;
+            line-height: 1.5;
+            font-size: .96rem;
+        }
+        .whatsapp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            max-width: 100%;
+            padding: 14px 24px;
             border-radius: 12px;
-            transition: transform 0.15s ease, background 0.15s ease;
+            color: #fff;
+            background: var(--turquesa);
+            text-decoration: none;
+            font-weight: 700;
+            transition: background .2s, transform .2s;
         }
-
-        .btn-whatsapp:hover {
-            background: #1ebe5d;
-            transform: translateY(-1px);
-        }
-
+        .whatsapp img { width: 24px; height: 24px; object-fit: contain; }
+        .whatsapp:hover { background: #00676b; transform: translateY(-2px); }
+        .whatsapp:focus-visible { outline: 3px solid var(--lila); outline-offset: 5px; }
         footer {
-            margin-top: 24px;
-            font-size: 0.85rem;
-            color: #8a7973;
+            text-align: center;
+            font-size: .82rem;
+            color: var(--texto);
+            padding: 6px 20px 22px;
+        }
+        @media (max-width: 480px) {
+            main { padding: 20px 14px; }
+            .aviso { border-radius: 18px; padding: 28px 19px; }
+            .whatsapp { width: 100%; padding-inline: 12px; }
+            .estado { font-size: .72rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
         }
     </style>
 </head>
 <body>
-    <main class="tarjeta-mantenimiento">
-        <img src="img/logo-portada.jpg" alt="Felices Comienzos" class="logo-portada">
-        <div class="badge">Actualización en curso</div>
-        <h1>Estamos realizando mantenimiento y actualización de productos</h1>
-        <p>
-            Pronto tendremos nuestro catálogo actualizado con nuevos diseños y detalles.
-            Si necesitas consultar disponibilidad o hacer un pedido urgente, escríbenos por WhatsApp.
-        </p>
-        <a
-            href="https://wa.me/59177219018?text=Hola!%20Vi%20que%20el%20cat%C3%A1logo%20est%C3%A1%20en%20mantenimiento%20y%20quer%C3%ADa%20consultar%20por%20un%20producto."
-            class="btn-whatsapp"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            Consultar por WhatsApp
-        </a>
+    <header>
+        <img class="logo" src="img/logo-portada.jpg" width="2728" height="658" alt="Felices Comienzos">
+    </header>
+    <main>
+        <section class="aviso" aria-labelledby="titulo">
+            <p class="estado"><span class="punto" aria-hidden="true"></span> Catálogo en actualización</p>
+            <h1 id="titulo">¡Estamos preparando algo especial!</h1>
+            <p class="descripcion">Estamos renovando nuestro catálogo para ofrecerte nuevos productos, diseños y muchas más opciones para tus momentos especiales.</p>
+            <p class="descripcion">Muy pronto estaremos de vuelta con todas nuestras novedades.</p>
+            <p class="gracias">¡Gracias por tu paciencia y preferencia!</p>
+            <div class="contacto">
+                <p>Mientras tanto, seguimos atendiendo tus consultas y pedidos por WhatsApp.</p>
+                <a class="whatsapp" href="https://wa.me/59177219018?text=Hola%21%20Deseo%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20productos%20de%20Felices%20Comienzos." target="_blank" rel="noopener noreferrer">
+                    <img src="img/icono-whatsapp.png" width="24" height="24" alt="">
+                    Escríbenos por WhatsApp
+                </a>
+            </div>
+        </section>
     </main>
-
-    <footer>Felices Comienzos © 2026</footer>
+    <footer>Felices Comienzos © 2026 · Todos los derechos reservados.</footer>
 </body>
 </html>
